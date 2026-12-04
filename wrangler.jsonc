@@ -5,17 +5,5 @@
       "directory": "./",
       "not_found_handling": "single-page-application"
    },
-   "pages_build_output_dir": "./site",
-   "observability": {
-      "logs": {
-         "enabled": true,
-         "invocation_logs": true,
-         "persist": true
-      }
-   },
-   "traces": {
-      "enabled": false,
-      "head_sampling_rate": 1,
-      "persist": true
-   }
+   "pages_build_output_dir": "./site"
 }
