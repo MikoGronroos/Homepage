@@ -1,14 +1,15 @@
 {
-  "name": "homepage",
-  "compatibility_date": "2026-12-05",
-  "assets": {
-    "directory": "."
-  },
-  "observability": {
-    "logs": {
-      "enabled": true,
-      "invocation_logs": true,
-      "persist": true
-    }
-  }
+   "name": "homepage",
+   "compatibility_date": "2026-12-05",
+   "assets": {
+      "directory": "./",
+      "not_found_handling": "single-page-application"
+   },
+   "observability": {
+      "logs": {
+         "enabled": true,
+         "invocation_logs": true,
+         "persist": true
+      }
+   }
 }
