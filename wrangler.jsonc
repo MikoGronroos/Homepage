@@ -5,6 +5,7 @@
       "directory": "./",
       "not_found_handling": "single-page-application"
    },
+   "pages_build_output_dir": "./site"
    "observability": {
       "logs": {
          "enabled": true,
