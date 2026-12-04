@@ -1,9 +1,807 @@
-<!DOCTYPE html>
-<html>
-<body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single centered column (max 1080px); hero splits into intro + homelab status panel; cards in an auto-fill grid; experience as a dated timeline. */
+:root {
+  /* Palette: navy #293865 · plum #843054 · mint #8BCCB9 · pale mint #C4FFE6 */
+  --bg: #0f1426;
+  --surface: #151b31;
+  --surface-2: #1c2440;
+  --line: #293865;
+  --fg: #e6f4ef;
+  --muted: #9eadc3;
+  --accent: #8BCCB9;
+  --accent-strong: #C4FFE6;
+  --accent-ink: #0f1426;
+  --accent-soft: rgba(139, 204, 185, .12);
+  --plum: #843054;
+  --plum-hover: #9a3a63;
+  --on-plum: #C4FFE6;
+  --plum-soft: rgba(132, 48, 84, .28);
+  --plum-line: rgba(154, 58, 99, .55);
+  --glow: rgba(132, 48, 84, .45);
+  --ok: #8BCCB9;
+  --font-display: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius: 14px;
+  color-scheme: dark;
+}
 
-<h1>My First Heading</h1>
-<p>My first paragraph.</p>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
 
-</body>
-</html>
+/* Nav */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--plum);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { font: 700 18px/1 var(--font-display); text-decoration: none; letter-spacing: -.01em; }
+.brand span { color: var(--plum-hover); }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .15s; }
+.nav ul a:hover { color: var(--fg); }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; }
+.nav-right { display: flex; align-items: center; gap: 22px; }
+.hero .wrap {
+  position: relative; display: grid; grid-template-columns: minmax(0, 760px); gap: 48px;
+  align-items: center; padding-block: 88px 72px;
+}
+.hero-text { min-width: 0; }
+.eyebrow {
+  font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); display: inline-flex; align-items: center; gap: 10px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent); }
+h1 {
+  font: 800 clamp(40px, 6.4vw, 68px)/1.02 var(--font-display);
+  letter-spacing: -.035em; margin: 18px 0 18px; text-wrap: balance;
+}
+h1 em, .tagline em { font-style: normal; color: var(--on-plum); background: var(--plum); padding: 0 .22em; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+#hero-name { margin-bottom: 10px; }
+.tagline { font: 600 clamp(20px, 2.6vw, 28px)/1.3 var(--font-display); letter-spacing: -.015em; margin: 0 0 16px; text-wrap: balance; }
+.lede { color: var(--muted); font-size: 18px; max-width: 54ch; margin: 0 0 28px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
+  font: 500 14px/1 var(--font-body); text-decoration: none; border: 1px solid var(--line);
+  background: var(--surface); color: var(--fg); cursor: pointer; transition: border-color .15s, transform .15s;
+}
+.btn:hover { border-color: var(--plum-hover); transform: translateY(-1px); }
+.btn.primary { background: var(--plum); color: var(--on-plum); border-color: var(--plum); }
+.btn.primary:hover { background: var(--plum-hover); border-color: var(--plum-hover); }
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+
+/* Sections */
+section { padding-block: 56px; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
+h2 { font: 700 clamp(28px, 4vw, 38px)/1.1 var(--font-display); letter-spacing: -.025em; margin: 8px 0 0; text-wrap: balance; }
+.sec-head p { margin: 6px 0 0; color: var(--muted); max-width: 52ch; }
+
+/* Filters */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.filters button {
+  font: 500 13px/1 var(--font-body); border: 0; background: transparent; color: var(--muted);
+  padding: 9px 14px; border-radius: 8px; cursor: pointer;
+}
+.filters button[aria-pressed="true"] { background: var(--plum); color: var(--on-plum); }
+.filters button .n { font-family: var(--font-mono); opacity: .7; margin-left: 6px; font-size: 11px; }
+
+/* Project cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card {
+  position: relative; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 22px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: border-color .2s; cursor: pointer;
+}
+.card:hover, .card:focus-within { border-color: var(--plum-hover); }
+.card .cover { margin: -22px -22px 4px; aspect-ratio: 16 / 9; max-width: none; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.card .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.cover.gen {
+  position: relative; display: grid; place-items: center; color: var(--accent);
+  background:
+    radial-gradient(70% 90% at 80% 10%, var(--glow), transparent 70%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--surface-2);
+}
+.cover.gen svg { width: 44px; height: 44px; opacity: .9; transition: transform .4s; }
+.card:hover .cover.gen svg { transform: scale(1.08); }
+.cover.gen .gen-label { position: absolute; left: 14px; bottom: 12px; font: 500 11px/1 var(--font-mono); letter-spacing: .08em; color: var(--muted); }
+.card h3 a { text-decoration: none; color: inherit; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card h3 a:focus-visible { outline: none; }
+.card:has(h3 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card-links a { position: relative; z-index: 1; }
+.more { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: auto; transition: color .15s; }
+.card:hover .more { color: var(--accent); }
+
+/* Project detail view */
+.detail {
+  position: fixed; inset: 0; z-index: 30; background: var(--bg); overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  animation: detail-in .25s ease-out;
+}
+@keyframes detail-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.detail-bar {
+  position: sticky; top: 0; z-index: 2; border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.detail-bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px; }
+.detail-inner { max-width: 880px; margin: 0 auto; padding-block: 48px 72px; display: grid; gap: 28px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.detail-inner > * { min-width: 0; }
+.detail h1 { font-size: clamp(34px, 5.5vw, 54px); margin: 12px 0 0; }
+.detail .lede { margin: 0; }
+.detail-meta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.detail .cover.gen { aspect-ratio: 21 / 9; max-width: 100%; border-radius: 16px; border: 1px solid var(--line); overflow: hidden; }
+.detail .cover.gen svg { width: 64px; height: 64px; }
+.detail .cover.gen .gen-label { left: 18px; bottom: 16px; font-size: 12px; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery figure:first-child { grid-column: 1 / -1; }
+.gallery .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; }
+.gallery img, .gallery .ph {
+  width: 100%; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2);
+  transition: border-color .15s, filter .15s;
+}
+.gallery figure:first-child img { aspect-ratio: 16 / 9; border-radius: 14px; }
+.gallery .zoom:hover img { border-color: var(--accent); filter: brightness(1.06); }
+.gallery figure:not(:first-child) figcaption { font-size: 12px; margin-top: 6px; }
+@media (max-width: 600px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+
+/* Lightbox */
+.lightbox[hidden], .detail[hidden] { display: none; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 40; display: grid; grid-template-rows: auto 1fr auto; gap: 12px;
+  background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 18px) max(16px, env(safe-area-inset-left, 0px));
+}
+.lb-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.lb-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 0; }
+.lb-stage img { max-width: 100%; max-height: 100%; margin: 0 auto; object-fit: contain; border-radius: 10px; min-height: 0; }
+.lb-img-wrap { min-width: 0; min-height: 0; height: 100%; display: grid; place-items: center; }
+.lb-nav { width: 44px; height: 44px; justify-content: center; padding: 0; font-size: 18px; }
+.lb-nav[disabled] { opacity: .3; cursor: default; transform: none; }
+.lb-caption { text-align: center; color: var(--muted); font-size: 14px; min-height: 1.4em; }
+@media (max-width: 600px) { .lb-stage { grid-template-columns: minmax(0, 1fr); } .lb-nav { display: none; } }
+.gallery .ph {
+  display: grid; place-content: center; gap: 8px; text-align: center; padding: 16px;
+  border-style: dashed; color: var(--muted); font: 400 12px/1.5 var(--font-mono); overflow-wrap: anywhere;
+  background: repeating-linear-gradient(135deg, var(--surface-2) 0 12px, var(--surface) 12px 24px);
+}
+.gallery .ph svg { width: 28px; height: 28px; margin: 0 auto; color: var(--accent); }
+.gallery figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.body-text { max-width: 68ch; }
+.body-text h3 { font: 700 22px/1.25 var(--font-display); letter-spacing: -.015em; margin: 28px 0 8px; }
+.body-text p { margin: 0 0 14px; color: var(--fg); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 28px; border-top: 1px solid var(--line); }
+.pager a { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; background: var(--surface); min-width: 0; }
+.pager a:hover { border-color: var(--plum-hover); }
+.pager a span { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a strong { font: 700 16px/1.3 var(--font-display); }
+.pager a.next { text-align: right; grid-column: 2; }
+body.locked { overflow: hidden; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.kind { color: var(--accent); }
+.card h3 { font: 700 21px/1.2 var(--font-display); letter-spacing: -.015em; margin: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.spec { font: 400 12px/1.5 var(--font-mono); color: var(--fg); background: var(--plum-soft); border: 1px solid var(--plum-line); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tags li { font: 500 12px/1 var(--font-mono); padding: 6px 9px; border-radius: 6px; background: var(--plum-soft); color: var(--accent-strong); border: 1px solid var(--plum-line); }
+.card-links { display: flex; gap: 16px; margin-top: auto; padding-top: 4px; }
+.card-links a { font-size: 14px; font-weight: 500; color: var(--accent); text-decoration: none; }
+.card-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Experience */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.job { display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 28px 0; border-top: 1px solid var(--line); }
+.job:last-child { border-bottom: 1px solid var(--line); }
+.when { font: 400 13px/1.5 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.when .now { display: inline-block; margin-top: 8px; color: var(--ok); }
+.job-body { min-width: 0; }
+.job h3 { font: 700 21px/1.25 var(--font-display); margin: 0; letter-spacing: -.015em; }
+.job .org { color: var(--accent); font-weight: 500; margin: 2px 0 12px; }
+.job ul.points { margin: 0 0 14px; padding-left: 18px; color: var(--muted); }
+.job ul.points li { margin: 4px 0; }
+.job ul.points li::marker { color: var(--plum-hover); }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.skill-group { padding: 20px; border: 1px solid var(--line); border-top: 3px solid var(--plum); border-radius: var(--radius); background: var(--surface); min-width: 0; }
+.skill-group h3 { font: 500 12px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 14px; }
+
+/* Contact */
+.contact {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;
+  padding: 36px; border-radius: 20px; border: 1px solid var(--line);
+  background: var(--plum-soft); border-color: var(--plum-line);
+}
+.contact h2 { margin: 0 0 6px; }
+.contact p { margin: 0; color: var(--muted); }
+.email {
+  display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 14px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 6px 6px 6px 14px;
+  min-width: 0; max-width: 100%;
+}
+.email span { user-select: all; overflow-wrap: anywhere; }
+.email button { padding: 8px 12px; }
+footer { padding-block: 32px 48px; color: var(--muted); font-size: 13px; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+footer a { color: var(--muted); }
+
+.empty { color: var(--muted); padding: 24px; border: 1px dashed var(--line); border-radius: var(--radius); text-align: center; }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 48px 40px; gap: 36px; }
+  .nav ul { display: none; }
+}
+@media (max-width: 600px) {
+  .job { grid-template-columns: 1fr; gap: 8px; }
+  .contact { padding: 24px; }
+  .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" id="brand"></a>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="hero-name"></h1>
+        <p class="tagline" id="headline"></p>
+        <p class="lede" id="bio"></p>
+        <div class="links" id="hero-links"></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+      </div>
+      <div class="grid" id="project-grid"></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Experience</h2>
+      </div>
+      <ol class="timeline" id="jobs"></ol>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Skills</h2>
+      </div>
+      <div class="skills" id="skill-groups"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Let's talk</h2>
+          <p id="contact-text"></p>
+        </div>
+        <div class="email">
+          <span id="email"></span>
+          <button class="btn" type="button" id="copy-email">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+  <div class="detail-bar">
+    <div class="wrap">
+      <a class="btn" href="#projects" id="detail-back">← All projects</a>
+      <span class="kind" id="detail-count" style="font:500 12px/1 var(--font-mono)"></span>
+    </div>
+  </div>
+  <article class="detail-inner" id="detail-body"></article>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Picture viewer" hidden>
+  <div class="lb-top"><span id="lb-count"></span><button class="btn" type="button" id="lb-close">Close ✕</button></div>
+  <div class="lb-stage">
+    <button class="btn lb-nav" type="button" id="lb-prev" aria-label="Previous picture">←</button>
+    <div class="lb-img-wrap"><img id="lb-img" alt=""></div>
+    <button class="btn lb-nav" type="button" id="lb-next" aria-label="Next picture">→</button>
+  </div>
+  <div class="lb-caption" id="lb-caption"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span id="footer-name"></span>
+    <span id="footer-links"></span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT YOUR CONTENT HERE
+   Everything on the page is generated from this one object.
+   - Add a project:  copy one { ... } block in `projects` and change it.
+     Each project opens its own page when clicked. Optional fields for it:
+       id      short name used in the link, e.g. "proxmox-cluster"
+       cover   picture shown on the card (defaults to the first image)
+       images  [{ src: "images/file.jpg", caption: "..." }, ...]
+               first picture is shown large, the rest as smaller thumbnails;
+               add as many as you like, all open bigger when clicked
+               (no pictures? leave it out: the card gets a purple cover instead)
+       body    paragraphs; a line starting with "## " becomes a heading
+   - Add a job:      copy one { ... } block in `experience` (newest first).
+   - category must be one of the keys in `categories`. Projects are listed
+     grouped in the same order as `categories`.
+   - Leave a field out (or set it to "") and it simply won't show.
+   ===================================================================== */
+const PORTFOLIO = {
+  profile: {
+    name: "Your Name",
+    initials: "yn",
+    role: "Software & infrastructure engineer",
+    headline: "I build software and run the <em>servers</em> it lives on.",
+    bio: "Backend developer by day, homelab tinkerer by night. I like reliable systems, readable code, and automating anything I have to do twice.",
+    email: "you@example.com",
+    contactText: "Have a role, a project or a question about my setup? Send me a message.",
+  },
+
+  links: [
+    { label: "GitHub",   url: "https://github.com/your-username",          icon: "code" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/your-username", icon: "user" },
+  ],
+
+  categories: {
+    code: "Projects",
+    homelab: "Homelab",
+  },
+
+  projects: [
+    {
+      id: "proxmox-cluster",
+      title: "Proxmox cluster with Ceph",
+      category: "homelab",
+      year: "2026",
+      description: "Two-node Proxmox cluster with a quorum device, shared storage and automated nightly backups to the NAS.",
+      spec: "2 nodes · 96 GB RAM · PBS backups · VLAN-segmented",
+      tags: ["Proxmox", "Ceph", "Ansible"],
+      links: [{ label: "Write-up", url: "https://github.com/your-username/homelab" }],
+      images: [
+        { src: "images/placeholder-rack.svg",      caption: "The rack after the cable-management weekend." },
+        { src: "images/placeholder-ui.svg",        caption: "Cluster overview in Proxmox." },
+        { src: "images/placeholder-network.svg",   caption: "VLAN layout." },
+        { src: "images/placeholder-hardware.svg",  caption: "Inside one of the nodes." },
+        { src: "images/placeholder-dashboard.svg", caption: "Backup status." },
+      ],
+      body: [
+        "## Why I built it",
+        "I wanted to run my services without a single point of failure, and to learn clustering on hardware I could afford to break.",
+        "## How it works",
+        "Two mini PCs run Proxmox VE with a Raspberry Pi as the quorum device. VMs live on Ceph, so either node can take over when the other goes down for maintenance.",
+        "Everything is provisioned with Ansible, so rebuilding a node from scratch takes about twenty minutes.",
+        "## What I learned",
+        "Most of my outages came from the network, not the servers. Separating traffic into VLANs and monitoring the switch fixed more than any hardware upgrade.",
+      ],
+    },
+    {
+      id: "self-hosted-stack",
+      title: "Self-hosted services stack",
+      category: "homelab",
+      year: "2025",
+      description: "Docker Compose stack behind Traefik with automatic TLS, SSO via Authentik, and Uptime Kuma alerts to my phone.",
+      spec: "Traefik · Authentik · Nextcloud · Jellyfin · Vaultwarden",
+      tags: ["Docker", "Traefik", "Linux"],
+      links: [{ label: "Repo", url: "https://github.com/your-username/compose-stack" }],
+      images: [
+        { src: "images/placeholder-dashboard.svg", caption: "Start page linking every service." },
+        { src: "images/placeholder-ui.svg",        caption: "Traefik routers." },
+        { src: "images/placeholder-terminal.svg",  caption: "docker compose ps" },
+      ],
+      body: [
+        "Around fifteen services run as Docker Compose projects behind a single Traefik reverse proxy. Certificates renew automatically and every app signs in through Authentik.",
+      ],
+    },
+    {
+      title: "Monitoring & alerting",
+      category: "homelab",
+      year: "2025",
+      description: "Prometheus and Grafana dashboards for every node, UPS and switch port, with Alertmanager routing to Telegram.",
+      spec: "Prometheus · Grafana · node_exporter · SNMP",
+      tags: ["Prometheus", "Grafana"],
+      links: [],
+      images: [
+        { src: "images/placeholder-graph.svg",     caption: "CPU load across the cluster." },
+        { src: "images/placeholder-dashboard.svg", caption: "Grafana overview." },
+        { src: "images/placeholder-network.svg",   caption: "What gets scraped." },
+      ],
+    },
+    {
+      title: "Budget tracker API",
+      category: "code",
+      year: "2026",
+      description: "REST API for tracking shared household expenses, with recurring payments, CSV import and per-person balances.",
+      tags: ["Go", "PostgreSQL", "OpenAPI"],
+      links: [
+        { label: "Code", url: "https://github.com/your-username/budget-api" },
+        { label: "Docs", url: "https://example.com" },
+      ],
+      images: [
+        { src: "images/placeholder-code.svg",     caption: "Balance calculation." },
+        { src: "images/placeholder-terminal.svg", caption: "Running the test suite." },
+        { src: "images/placeholder-ui.svg",       caption: "API docs." },
+      ],
+    },
+    {
+      title: "dotfiles & bootstrap script",
+      category: "code",
+      year: "2025",
+      description: "One command sets up a fresh Linux machine: packages, shell, editor config and SSH keys, idempotent and tested in CI.",
+      tags: ["Bash", "Nix", "GitHub Actions"],
+      links: [{ label: "Code", url: "https://github.com/your-username/dotfiles" }],
+      images: [
+        { src: "images/placeholder-terminal.svg", caption: "Bootstrapping a fresh machine." },
+        { src: "images/placeholder-code.svg",     caption: "Install script." },
+      ],
+    },
+    {
+      title: "Discord status bot",
+      category: "code",
+      year: "2024",
+      description: "Bot that reports homelab service health and lets trusted users restart containers with a slash command.",
+      tags: ["Python", "discord.py", "Docker API"],
+      links: [{ label: "Code", url: "https://github.com/your-username/status-bot" }],
+      images: [
+        { src: "images/placeholder-code.svg",      caption: "Slash command handler." },
+        { src: "images/placeholder-dashboard.svg", caption: "Status message in Discord." },
+        { src: "images/placeholder-terminal.svg",  caption: "Bot logs." },
+      ],
+    },
+  ],
+
+  experience: [
+    {
+      role: "Backend Developer",
+      company: "Example Company Oy",
+      location: "Helsinki",
+      start: "2024",
+      end: "",   // leave empty for "Present"
+      points: [
+        "Built and maintain payment and invoicing services handling thousands of transactions a day.",
+        "Moved deployments to Kubernetes and cut release time from an hour to under ten minutes.",
+      ],
+      tags: ["Go", "PostgreSQL", "Kubernetes"],
+    },
+    {
+      role: "IT Support Specialist",
+      company: "Another Company Ltd",
+      location: "Espoo",
+      start: "2021",
+      end: "2024",
+      points: [
+        "Managed a fleet of 200+ Windows and Linux workstations and the office network.",
+        "Wrote PowerShell and Python scripts that automated onboarding for new employees.",
+      ],
+      tags: ["Linux", "Active Directory", "Networking"],
+    },
+  ],
+
+  skills: [
+    { group: "Languages",      items: ["Go", "Python", "TypeScript", "Bash", "SQL"] },
+    { group: "Infrastructure", items: ["Linux", "Proxmox", "Docker", "Kubernetes", "Ansible"] },
+    { group: "Networking",     items: ["VLANs", "WireGuard", "pfSense", "DNS", "Reverse proxies"] },
+    { group: "Observability",  items: ["Prometheus", "Grafana", "Loki", "Uptime Kuma"] },
+  ],
+};
+/* ======================= END OF CONTENT ============================== */
+
+const ICONS = {
+  code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+  file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  server: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>',
+  image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
+};
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = id => document.getElementById(id);
+const tagList = tags => tags && tags.length ? `<ul class="tags">${tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
+
+function renderProfile() {
+  const p = PORTFOLIO.profile;
+  document.title = `${p.name} · Portfolio`;
+  $("brand").innerHTML = `${esc(p.name)}<span>.</span>`;
+  $("hero-name").textContent = p.name;
+  $("headline").innerHTML = p.headline; // allows <em> for the purple highlight
+  $("bio").textContent = p.bio;
+  $("contact-text").textContent = p.contactText;
+  $("email").textContent = p.email;
+  $("footer-name").textContent = `© ${new Date().getFullYear()} ${p.name}`;
+
+  $("hero-links").innerHTML = PORTFOLIO.links.map((l, i) =>
+    `<a class="btn${i === 0 ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS[l.icon] || ICONS.link}${esc(l.label)}</a>`
+  ).join("");
+  $("footer-links").innerHTML = PORTFOLIO.links.map(l =>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" · ");
+}
+
+const RESERVED = ["projects", "experience", "skills", "contact", "top", "settings", "sidebar", "customize", "upgrade", "downloads"];
+const slug = s => String(s).toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").replace(/[\s_]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+// Show projects grouped in the order of `categories` (Projects first, then Homelab).
+const catOrder = Object.keys(PORTFOLIO.categories);
+const rank = p => { const r = catOrder.indexOf(p.category); return r < 0 ? catOrder.length : r; };
+PORTFOLIO.projects = PORTFOLIO.projects.map((p, i) => [p, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
+PORTFOLIO.projects.forEach((p, i) => {
+  let id = slug(p.id || p.title) || `project-${i + 1}`;
+  if (RESERVED.includes(id) || id.startsWith("comment-")) id = `project-${id}`;
+  p._id = id;
+});
+const findProject = id => PORTFOLIO.projects.find(p => p._id === id);
+const coverOf = p => p.cover || (p.images && p.images[0] && p.images[0].src) || "";
+
+// Generated cover for projects without a picture (or whose picture fails to load).
+function genCover(p) {
+  const icon = p.category === "homelab" ? ICONS.server : ICONS.code;
+  const label = (p.tags || []).slice(0, 3).join(" · ");
+  return `<div class="cover gen" aria-hidden="true">${icon}${label ? `<span class="gen-label">${esc(label)}</span>` : ""}</div>`;
+}
+
+// Card picture fails -> swap in the generated cover. Gallery picture fails -> drop it quietly.
+function watchImages(root) {
+  root.querySelectorAll("img[data-fallback]").forEach(img => {
+    const fail = () => {
+      if (img.dataset.fallback === "cover") {
+        const p = findProject(img.dataset.project);
+        img.closest(".cover")?.insertAdjacentHTML("afterend", genCover(p || {}));
+        img.closest(".cover")?.remove();
+        return;
+      }
+      const gallery = img.closest(".gallery");
+      img.closest("figure")?.remove();
+      if (gallery && !gallery.children.length) {
+        gallery.insertAdjacentHTML("afterend", genCover(findProject(gallery.dataset.project) || {}));
+        gallery.remove();
+      }
+    };
+    if (img.complete && img.naturalWidth === 0) fail(); else img.addEventListener("error", fail, { once: true });
+  });
+}
+
+function bodyHtml(lines) {
+  return (lines || []).map(l => l.startsWith("## ")
+    ? `<h3>${esc(l.slice(3))}</h3>` : `<p>${esc(l)}</p>`).join("");
+}
+
+let lastScroll = 0;
+function openDetail(p) {
+  const list = PORTFOLIO.projects;
+  const i = list.indexOf(p);
+  const prev = list[i - 1], next = list[i + 1];
+  $("detail-count").textContent = `${String(i + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
+  $("detail-body").innerHTML = `
+    <header>
+      <div class="eyebrow">${esc(PORTFOLIO.categories[p.category] || p.category)}${p.year ? ` · ${esc(p.year)}` : ""}</div>
+      <h1 id="detail-title">${esc(p.title)}</h1>
+    </header>
+    <p class="lede">${esc(p.description)}</p>
+    <div class="detail-meta">
+      ${tagList(p.tags)}
+    </div>
+    ${p.links && p.links.length ? `<div class="links">${p.links.map((l, k) =>
+      `<a class="btn${k === 0 ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS.link}${esc(l.label)}</a>`).join("")}</div>` : ""}
+    ${p.spec ? `<div class="spec">${esc(p.spec)}</div>` : ""}
+    ${p.images && p.images.length ? `<div class="gallery" data-project="${p._id}">${p.images.map(im => `
+      <figure><button class="zoom" type="button" aria-label="Enlarge picture"><img src="${esc(im.src)}" alt="${esc(im.caption || p.title)}" loading="lazy" data-fallback="gallery"></button>
+      ${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ""}</figure>`).join("")}</div>` : genCover(p)}
+    ${p.body && p.body.length ? `<div class="body-text">${bodyHtml(p.body)}</div>` : ""}
+    <nav class="pager" aria-label="More projects">
+      ${prev ? `<a href="#${prev._id}"><span>← Previous</span><strong>${esc(prev.title)}</strong></a>` : ""}
+      ${next ? `<a class="next" href="#${next._id}"><span>Next →</span><strong>${esc(next.title)}</strong></a>` : ""}
+    </nav>`;
+  watchImages($("detail-body"));
+  const d = $("detail");
+  if (d.hidden) lastScroll = window.scrollY;
+  d.hidden = false;
+  d.scrollTop = 0;
+  document.body.classList.add("locked");
+  document.title = `${p.title} · ${PORTFOLIO.profile.name}`;
+  $("detail-back").focus({ preventScroll: true });
+}
+
+function closeDetail() {
+  const d = $("detail");
+  if (d.hidden) return;
+  d.hidden = true;
+  document.body.classList.remove("locked");
+  document.title = `${PORTFOLIO.profile.name} · Portfolio`;
+}
+
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const p = id && findProject(id);
+  if (p) { openDetail(p); return; }
+  const wasOpen = !$("detail").hidden;
+  closeLb();
+  closeDetail();
+  if (wasOpen && id === "projects") {
+    window.scrollTo({ top: lastScroll, behavior: "instant" });
+  }
+}
+
+let currentFilter = "all";
+try { currentFilter = localStorage.getItem("portfolio-filter") || "all"; } catch (e) {}
+
+function renderFilters() {
+  const cats = { all: "All", ...PORTFOLIO.categories };
+  if (!cats[currentFilter]) currentFilter = "all";
+  $("filters").innerHTML = Object.entries(cats).map(([key, label]) => {
+    const n = key === "all" ? PORTFOLIO.projects.length : PORTFOLIO.projects.filter(p => p.category === key).length;
+    return `<button type="button" id="filter-${esc(key)}" data-key="${esc(key)}" aria-pressed="${key === currentFilter}">${esc(label)}<span class="n">${n}</span></button>`;
+  }).join("");
+}
+
+function renderProjects() {
+  const list = PORTFOLIO.projects.filter(p => currentFilter === "all" || p.category === currentFilter);
+  $("project-grid").innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      ${coverOf(p) ? `<div class="cover"><img src="${esc(coverOf(p))}" alt="" loading="lazy" data-fallback="cover" data-project="${p._id}"></div>` : genCover(p)}
+      <div class="card-top"><span class="kind">${esc(PORTFOLIO.categories[p.category] || p.category)}</span><span>${esc(p.year)}</span></div>
+      <h3><a href="#${p._id}">${esc(p.title)}</a></h3>
+      <p>${esc(p.description)}</p>
+      ${tagList(p.tags)}
+      <div class="card-links">${(p.links || []).map(l =>
+        `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}<span class="more">Details →</span></div>
+    </article>`).join("") : `<div class="empty">No projects in this category yet.</div>`;
+  watchImages($("project-grid"));
+}
+
+function renderJobs() {
+  $("jobs").innerHTML = PORTFOLIO.experience.map(j => `
+    <li class="job">
+      <div class="when">${esc(j.start)} — ${j.end ? esc(j.end) : "Present"}${!j.end ? `<br><span class="now">● Current</span>` : ""}</div>
+      <div class="job-body">
+        <h3>${esc(j.role)}</h3>
+        <div class="org">${esc(j.company)}${j.location ? ` · <span style="color:var(--muted)">${esc(j.location)}</span>` : ""}</div>
+        ${j.points && j.points.length ? `<ul class="points">${j.points.map(pt => `<li>${esc(pt)}</li>`).join("")}</ul>` : ""}
+        ${tagList(j.tags)}
+      </div>
+    </li>`).join("");
+}
+
+function renderSkills() {
+  $("skill-groups").innerHTML = PORTFOLIO.skills.map(s => `
+    <div class="skill-group"><h3>${esc(s.group)}</h3>${tagList(s.items)}</div>`).join("");
+}
+
+$("filters").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-key]");
+  if (!btn) return;
+  currentFilter = btn.dataset.key;
+  try { localStorage.setItem("portfolio-filter", currentFilter); } catch (err) {}
+  renderFilters(); renderProjects();
+});
+
+
+$("copy-email").addEventListener("click", async () => {
+  const btn = $("copy-email");
+  try {
+    await navigator.clipboard.writeText(PORTFOLIO.profile.email);
+    btn.textContent = "Copied";
+  } catch (e) {
+    const r = document.createRange(); r.selectNodeContents($("email"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent = "Selected";
+  }
+  setTimeout(() => (btn.textContent = "Copy"), 1600);
+});
+
+// Picture viewer: built from whatever pictures are currently showing in the gallery.
+let lbItems = [], lbIndex = 0;
+function showLb(i) {
+  lbIndex = Math.max(0, Math.min(lbItems.length - 1, i));
+  const it = lbItems[lbIndex];
+  $("lb-img").src = it.src; $("lb-img").alt = it.alt;
+  $("lb-caption").textContent = it.caption;
+  $("lb-count").textContent = `${lbIndex + 1} / ${lbItems.length}`;
+  $("lb-prev").disabled = lbIndex === 0;
+  $("lb-next").disabled = lbIndex === lbItems.length - 1;
+}
+function closeLb() { $("lightbox").hidden = true; }
+$("detail-body").addEventListener("click", e => {
+  const btn = e.target.closest(".zoom");
+  if (!btn) return;
+  const figs = [...$("detail-body").querySelectorAll(".gallery figure")];
+  lbItems = figs.map(f => ({
+    src: f.querySelector("img").src,
+    alt: f.querySelector("img").alt,
+    caption: f.querySelector("figcaption")?.textContent || "",
+  }));
+  $("lightbox").hidden = false;
+  showLb(figs.indexOf(btn.closest("figure")));
+  $("lb-close").focus();
+});
+$("lb-close").addEventListener("click", closeLb);
+$("lb-prev").addEventListener("click", () => showLb(lbIndex - 1));
+$("lb-next").addEventListener("click", () => showLb(lbIndex + 1));
+$("lightbox").addEventListener("click", e => { if (e.target.classList.contains("lb-img-wrap") || e.target.classList.contains("lb-stage")) closeLb(); });
+let touchX = null;
+$("lightbox").addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+$("lightbox").addEventListener("touchend", e => {
+  if (touchX == null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) > 40) showLb(lbIndex + (dx < 0 ? 1 : -1));
+});
+
+document.addEventListener("keydown", e => {
+  if (!$("lightbox").hidden) {
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowLeft") showLb(lbIndex - 1);
+    else if (e.key === "ArrowRight") showLb(lbIndex + 1);
+    return;
+  }
+  if (e.key === "Escape" && !$("detail").hidden) location.hash = "projects";
+});
+window.addEventListener("hashchange", route);
+
+renderProfile(); renderFilters(); renderProjects(); renderJobs(); renderSkills();
+route();
+</script>
+
+</body></html>
